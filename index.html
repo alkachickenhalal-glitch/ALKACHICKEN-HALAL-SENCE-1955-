@@ -26,6 +26,7 @@
     <input id="custNote" type="text" placeholder="Cutting Note (optional)" class="w-full border p-2 rounded-xl text-sm">
     <div class="flex justify-between font-extrabold"><span>Kul Rakam</span><span id="totalAmt">₹0</span></div>
     <button id="orderBtn" onclick="sendWhatsAppOrder()" class="w-full bg-green-600 text-white font-bold py-3 rounded-xl">Sheet + WhatsApp Order →</button>
+    <p id="statusMsg" class="text-xs text-gray-600"></p>
   </section>
 
   <section class="bg-white p-4 rounded-2xl border">
@@ -67,6 +68,47 @@
       renderCart();
     }
 
-    function openCart() { document.getElementById("cartBox").
-          
-                    
+    function openCart() {
+      document.getElementById("cartBox").classList.remove("hidden");
+      renderCart();
+    }
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + x.qty, 0);
+      document.getElementById("cartItems").innerHTML = cart.length
+        ? cart.map(x => `<div class="flex justify-between"><span>${x.name} (${x.qty}kg)</span><span>₹${x.rate * x.qty}</span></div>`).join("")
+        : "<div class='text-gray-400'>Cart khali chhe.</div>";
+      document.getElementById("totalAmt").textContent = "₹" + cart.reduce((s, x) => s + x.rate * x.qty, 0);
+    }
+
+    async function saveOrderToSheet(order) {
+      try {
+        await fetch(SHEET_API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(order)
+        });
+        return true;
+      } catch (e) {
+        console.error(e);
+        return false;
+      }
+    }
+
+    async function loadOrdersInApp() {
+      const box = document.getElementById("orders-list");
+      box.textContent = "Loading...";
+      try {
+        const res = await fetch(SHEET_API_URL);
+        box.textContent = JSON.stringify(await res.json(), null, 2);
+      } catch (e) {
+        box.textContent = "Load nathi thayu.";
+      }
+    }
+
+    async function sendWhatsAppOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const note = document.
