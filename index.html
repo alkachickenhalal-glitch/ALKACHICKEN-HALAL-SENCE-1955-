@@ -780,6 +780,42 @@
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
         }
-    </script>
+    </script><section id="orders-panel" style="max-width:720px;margin:24px auto;padding:16px;border:1px solid #ddd;border-radius:12px;">
+  <h3>Live Orders (Google Sheet)</h3>
+  <button type="button" onclick="loadOrdersInApp()">Refresh Orders</button>
+  <div id="orders-list" style="margin-top:12px;"></div>
+</section>
+
+<script>
+  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxJuP20-rymw_KzNRAU2KQ3ldetW14vaBw_zCFV985Kf_ECIpP0-4sIxti6uvU6IQEa92g/exec";
+
+  async function saveOrderToSheet(order) {
+    await fetch(SHEET_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order)
+    });
+    setTimeout(loadOrdersInApp, 1000);
+  }
+
+  async function loadOrdersInApp() {
+    const box = document.getElementById("orders-list");
+    if (!box) return;
+    box.innerHTML = "Loading...";
+    try {
+      const res = await fetch(SHEET_API_URL);
+      const data = await res.json();
+      const list = data.orders || [];
+      box.innerHTML = list.length
+        ? list.map(o => <div style="padding:8px 0;border-bottom:1px solid #eee;"><strong>${o["Order ID"] || ""}</strong> — ${o["Customer Name"] || "Walk-in"} — ${o["Item"] || ""} (${o["Weight"] || ""}) — ₹${o["Amount (INR)"] || 0} [${o["Status"] || "Pending"}]</div>).join("")
+        : "Haju koi order nathi.";
+    } catch (e) {
+      box.innerHTML = "Orders load thaya nathi.";
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", loadOrdersInApp);
+</script>
 </body>
 </html>
