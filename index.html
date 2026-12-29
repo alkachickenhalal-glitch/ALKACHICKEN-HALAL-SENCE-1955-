@@ -16,6 +16,7 @@
     input{width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:10px;margin-top:8px;font-size:14px}
     .hidden{display:none}
     pre{background:#fffbeb;padding:10px;border-radius:12px;overflow:auto;font-size:12px}
+    #errBox{background:#fee2e2;color:#991b1b;padding:10px;border-radius:12px;margin-top:12px;font-size:12px;display:none}
   </style>
 </head>
 <body>
@@ -27,6 +28,7 @@
     <button type="button" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
   </div>
 
+  <div id="errBox"></div>
   <div id="menuGrid" class="grid"></div>
 
   <div id="cartBox" class="box hidden" style="margin-bottom:16px">
@@ -53,6 +55,14 @@
   </div>
 
   <script>
+    window.onerror = function (msg, src, line) {
+      var eb = document.getElementById("errBox");
+      if (eb) {
+        eb.style.display = "block";
+        eb.textContent = "Error: " + msg + " (line " + line + ")";
+      }
+    };
+
     var SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz-l6_Brg6ggNar0MsjysS6YGpvMR20t3LZJW0563G_KF_Ug18H7IFV9p5M7YeCNic5/exec";
     var SHOP_WA = "9904259784";
     var MENU = [
@@ -61,72 +71,4 @@
       { id: "tangdi", name: "Tangdi", rate: 290, cut: "Full Leg" },
       { id: "whole", name: "Whole Chicken", rate: 200, cut: "8 Pieces" }
     ];
-    var cart = [];
-
-    function renderMenu() {
-      var el = document.getElementById("menuGrid");
-      var html = "";
-      for (var i = 0; i < MENU.length; i++) {
-        var m = MENU[i];
-        html += '<div class="card"><div><div style="font-weight:700">' + m.name + '</div><div style="font-size:12px;color:#6b7280">' + m.cut + ' | Rs ' + m.rate + '/kg</div></div><button type="button" class="btn-red" onclick="addItem(\'' + m.id + '\')">+ 1kg</button></div>';
-      }
-      el.innerHTML = html;
-    }
-
-    function addItem(id) {
-      var m = null;
-      for (var i = 0; i < MENU.length; i++) if (MENU[i].id === id) m = MENU[i];
-      if (!m) return;
-      var ex = null;
-      for (var j = 0; j < cart.length; j++) if (cart[j].id === id) ex = cart[j];
-      if (ex) ex.qty += 1;
-      else cart.push({ id: m.id, name: m.name, rate: m.rate, cut: m.cut, weightKg: 1, qty: 1 });
-      openCart();
-    }
-
-    function changeQty(id, d) {
-      var next = [];
-      for (var i = 0; i < cart.length; i++) {
-        var x = cart[i];
-        if (x.id === id) x.qty += d;
-        if (x.qty > 0) next.push(x);
-      }
-      cart = next;
-      renderCart();
-    }
-
-    function openCart() {
-      document.getElementById("cartBox").className = "box";
-      renderCart();
-    }
-
-    function renderCart() {
-      var qty = 0, amt = 0, html = "";
-      for (var i = 0; i < cart.length; i++) {
-        var x = cart[i];
-        qty += x.qty;
-        amt += x.rate * x.qty;
-        html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f3f4f6"><span>' + x.name + ' (' + x.qty + ' kg)</span><span><button type="button" onclick="changeQty(\'' + x.id + '\',-1)">-</button> <button type="button" onclick="changeQty(\'' + x.id + '\',1)">+</button> <strong style="margin-left:6px">Rs ' + (x.rate * x.qty) + '</strong></span></div>';
-      }
-      document.getElementById("cartCount").textContent = String(qty);
-      document.getElementById("cartItems").innerHTML = html || '<div style="color:#9ca3af">Cart is empty.</div>';
-      document.getElementById("totalAmt").textContent = "Rs " + amt;
-    }
-
-    function saveOrderToSheet(order) {
-      return fetch(SHEET_API_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(order)
-      }).then(function () { return true; }).catch(function () { return false; });
-    }
-
-    function loadOrdersInApp() {
-      var box = document.getElementById("orders-list");
-      box.textContent = "Loading...";
-      fetch(SHEET_API_URL)
-        .then(function (r) { return r.json(); })
-        .then(function (d) { box.textContent = JSON.stringify(d, null, 2); })
-        .catch(function () { box.textContent = "Could not load orders."; });
-    }
+    var
