@@ -4,66 +4,129 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alka Chicken Halal Since (1955)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body{font-family:system-ui,sans-serif;background:#fffbeb;color:#111;margin:0;padding:16px 16px 80px}
+    .hdr{background:#b91c1c;color:#fff;padding:16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .hdr button{background:#fff;color:#b91c1c;border:0;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+    .card,.box{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px}
+    .card{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .btn-red{background:#b91c1c;color:#fff;border:0;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn-green{background:#16a34a;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:700;width:100%;cursor:pointer}
+    input{width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:10px;margin-top:8px;font-size:14px}
+    .hidden{display:none}
+    pre{background:#fffbeb;padding:10px;border-radius:12px;overflow:auto;font-size:12px}
+  </style>
 </head>
-<body class="bg-amber-50 text-gray-900 p-4 pb-20">
-  <header class="bg-red-700 text-white p-4 rounded-2xl mb-4 flex justify-between items-center gap-2">
+<body>
+  <div class="hdr">
     <div>
-      <h1 class="text-xl font-extrabold">Alka Chicken Halal Since (1955)</h1>
-      <p class="text-xs text-red-100">Fresh Cutting &amp; Retail Meat Shop</p>
+      <div style="font-size:20px;font-weight:800">Alka Chicken Halal Since (1955)</div>
+      <div style="font-size:12px;opacity:.9">Fresh Cutting &amp; Retail Meat Shop</div>
     </div>
-    <button type="button" onclick="openCart()" class="bg-white text-red-700 font-bold px-3 py-2 rounded-xl text-sm shrink-0">
-      Cart (<span id="cartCount">0</span>)
-    </button>
-  </header>
+    <button type="button" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+  </div>
 
-  <main id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></main>
+  <div id="menuGrid" class="grid"></div>
 
-  <section id="cartBox" class="hidden bg-white p-4 rounded-2xl border space-y-3 mb-6">
-    <h2 class="font-extrabold text-lg">Cart &amp; Order</h2>
-    <div id="cartItems" class="space-y-2 text-sm"></div>
-    <input id="custName" type="text" placeholder="Name *" class="w-full border p-2 rounded-xl text-sm">
-    <input id="custPhone" type="tel" maxlength="10" placeholder="Mobile (10 digits) *" class="w-full border p-2 rounded-xl text-sm">
-    <input id="custAddress" type="text" placeholder="Address / Area *" class="w-full border p-2 rounded-xl text-sm">
-    <input id="custNote" type="text" placeholder="Cutting Note (optional)" class="w-full border p-2 rounded-xl text-sm">
-    <div class="flex justify-between font-extrabold">
+  <div id="cartBox" class="box hidden" style="margin-bottom:16px">
+    <div style="font-weight:800;font-size:18px;margin-bottom:8px">Cart &amp; Order</div>
+    <div id="cartItems"></div>
+    <input id="custName" type="text" placeholder="Name *">
+    <input id="custPhone" type="tel" maxlength="10" placeholder="Mobile (10 digits) *">
+    <input id="custAddress" type="text" placeholder="Address / Area *">
+    <input id="custNote" type="text" placeholder="Cutting Note (optional)">
+    <div style="display:flex;justify-content:space-between;font-weight:800;margin:12px 0">
       <span>Total</span>
       <span id="totalAmt">Rs 0</span>
     </div>
-    <button id="orderBtn" type="button" onclick="sendWhatsAppOrder()" class="w-full bg-green-600 text-white font-bold py-3 rounded-xl">
-      Sheet + WhatsApp Order
-    </button>
-    <p id="statusMsg" class="text-xs text-gray-600"></p>
-  </section>
+    <button id="orderBtn" type="button" class="btn-green" onclick="sendWhatsAppOrder()">Sheet + WhatsApp Order</button>
+    <div id="statusMsg" style="font-size:12px;color:#4b5563;margin-top:8px"></div>
+  </div>
 
-  <section class="bg-white p-4 rounded-2xl border">
-    <div class="flex justify-between items-center mb-2">
-      <h2 class="font-bold text-sm">Live Orders</h2>
-      <button type="button" onclick="loadOrdersInApp()" class="text-xs bg-red-100 text-red-700 font-bold px-3 py-1 rounded-lg">
-        Refresh
-      </button>
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong style="font-size:14px">Live Orders</strong>
+      <button type="button" onclick="loadOrdersInApp()" style="background:#fee2e2;color:#b91c1c;border:0;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer">Refresh</button>
     </div>
-    <pre id="orders-list" class="text-xs bg-amber-50 p-2 rounded-xl overflow-x-auto">Tap Refresh.</pre>
-  </section>
+    <pre id="orders-list">Tap Refresh.</pre>
+  </div>
 
   <script>
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz-l6_Brg6ggNar0MsjysS6YGpvMR20t3LZJW0563G_KF_Ug18H7IFV9p5M7YeCNic5/exec";
-    const SHOP_WA = "9904259784";
-    const MENU = [
+    var SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz-l6_Brg6ggNar0MsjysS6YGpvMR20t3LZJW0563G_KF_Ug18H7IFV9p5M7YeCNic5/exec";
+    var SHOP_WA = "9904259784";
+    var MENU = [
       { id: "curry", name: "Curry Cut", rate: 220, cut: "Medium Pieces" },
       { id: "breast", name: "Breast Boneless", rate: 340, cut: "Tikka Cubes" },
       { id: "tangdi", name: "Tangdi", rate: 290, cut: "Full Leg" },
       { id: "whole", name: "Whole Chicken", rate: 200, cut: "8 Pieces" }
     ];
-    let cart = [];
+    var cart = [];
 
     function renderMenu() {
-      const grid = document.getElementById("menuGrid");
-      grid.innerHTML = MENU.map(function (m) {
-        return (
-          '<div class="bg-white p-4 rounded-2xl border flex justify-between items-center gap-2">' +
-            '<div>' +
-              '<div class="font-bold">' + m.name + '</div>' +
-              '<div class="text-xs text-gray-500">' + m.cut + ' | Rs ' + m.rate + '/kg</div>' +
-            '</div>' +
-            '<button type="button" onclick="addItem(\'' + m.id +
+      var el = document.getElementById("menuGrid");
+      var html = "";
+      for (var i = 0; i < MENU.length; i++) {
+        var m = MENU[i];
+        html += '<div class="card"><div><div style="font-weight:700">' + m.name + '</div><div style="font-size:12px;color:#6b7280">' + m.cut + ' | Rs ' + m.rate + '/kg</div></div><button type="button" class="btn-red" onclick="addItem(\'' + m.id + '\')">+ 1kg</button></div>';
+      }
+      el.innerHTML = html;
+    }
+
+    function addItem(id) {
+      var m = null;
+      for (var i = 0; i < MENU.length; i++) if (MENU[i].id === id) m = MENU[i];
+      if (!m) return;
+      var ex = null;
+      for (var j = 0; j < cart.length; j++) if (cart[j].id === id) ex = cart[j];
+      if (ex) ex.qty += 1;
+      else cart.push({ id: m.id, name: m.name, rate: m.rate, cut: m.cut, weightKg: 1, qty: 1 });
+      openCart();
+    }
+
+    function changeQty(id, d) {
+      var next = [];
+      for (var i = 0; i < cart.length; i++) {
+        var x = cart[i];
+        if (x.id === id) x.qty += d;
+        if (x.qty > 0) next.push(x);
+      }
+      cart = next;
+      renderCart();
+    }
+
+    function openCart() {
+      document.getElementById("cartBox").className = "box";
+      renderCart();
+    }
+
+    function renderCart() {
+      var qty = 0, amt = 0, html = "";
+      for (var i = 0; i < cart.length; i++) {
+        var x = cart[i];
+        qty += x.qty;
+        amt += x.rate * x.qty;
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f3f4f6"><span>' + x.name + ' (' + x.qty + ' kg)</span><span><button type="button" onclick="changeQty(\'' + x.id + '\',-1)">-</button> <button type="button" onclick="changeQty(\'' + x.id + '\',1)">+</button> <strong style="margin-left:6px">Rs ' + (x.rate * x.qty) + '</strong></span></div>';
+      }
+      document.getElementById("cartCount").textContent = String(qty);
+      document.getElementById("cartItems").innerHTML = html || '<div style="color:#9ca3af">Cart is empty.</div>';
+      document.getElementById("totalAmt").textContent = "Rs " + amt;
+    }
+
+    function saveOrderToSheet(order) {
+      return fetch(SHEET_API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(order)
+      }).then(function () { return true; }).catch(function () { return false; });
+    }
+
+    function loadOrdersInApp() {
+      var box = document.getElementById("orders-list");
+      box.textContent = "Loading...";
+      fetch(SHEET_API_URL)
+        .then(function (r) { return r.json(); })
+        .then(function (d) { box.textContent = JSON.stringify(d, null, 2); })
+        .catch(function () { box.textContent = "Could not load orders."; });
+    }
