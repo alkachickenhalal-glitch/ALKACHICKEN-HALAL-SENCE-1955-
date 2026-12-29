@@ -5,70 +5,196 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alka Chicken Halal Since (1955)</title>
   <style>
-    body{font-family:system-ui,sans-serif;background:#fffbeb;color:#111;margin:0;padding:16px 16px 80px}
-    .hdr{background:#b91c1c;color:#fff;padding:16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .hdr button{background:#fff;color:#b91c1c;border:0;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
-    .card,.box{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px}
-    .card{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .btn-red{background:#b91c1c;color:#fff;border:0;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
-    .btn-green{background:#16a34a;color:#fff;border:0;padding:12px;border-radius:12px;font-weight:700;width:100%;cursor:pointer}
-    input{width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:10px;margin-top:8px;font-size:14px}
-    .hidden{display:none}
-    pre{background:#fffbeb;padding:10px;border-radius:12px;overflow:auto;font-size:12px}
-    #errBox{background:#fee2e2;color:#991b1b;padding:10px;border-radius:12px;margin-top:12px;font-size:12px;display:none}
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #fef9c3; color: #111827; margin: 0; padding: 14px 14px 80px; }
+    .top { background: #991b1b; color: #ffffff; padding: 16px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .top h1 { margin: 0; font-size: 20px; }
+    .top p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
+    .top button { background: #ffffff; color: #991b1b; border: 0; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+    .card, .panel { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 14px; }
+    .card { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .muted { font-size: 12px; color: #6b7280; margin-top: 2px; }
+    .add-btn { background: #991b1b; color: #fff; border: 0; padding: 10px 14px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .order-btn { background: #15803d; color: #fff; border: 0; padding: 13px; border-radius: 12px; font-weight: 700; width: 100%; cursor: pointer; font-size: 15px; }
+    .qbtn { background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 8px; padding: 4px 10px; font-weight: 700; cursor: pointer; }
+    input { width: 100%; border: 1px solid #d1d5db; border-radius: 12px; padding: 11px; margin-top: 8px; font-size: 14px; }
+    .hide { display: none; }
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f3f4f6; }
+    .sum { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; margin: 12px 0; }
+    pre { background: #fefce8; padding: 10px; border-radius: 12px; font-size: 12px; margin: 0; white-space: pre-wrap; }
+    #err { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 12px; margin-top: 12px; font-size: 12px; display: none; }
+    .wa { display: inline-block; margin-top: 8px; color: #15803d; font-weight: 700; font-size: 13px; }
   </style>
 </head>
 <body>
-  <div class="hdr">
+  <div class="top">
     <div>
-      <div style="font-size:20px;font-weight:800">Alka Chicken Halal Since (1955)</div>
-      <div style="font-size:12px;opacity:.9">Fresh Cutting &amp; Retail Meat Shop</div>
+      <h1>Alka Chicken Halal Since (1955)</h1>
+      <p>Fresh Cutting &amp; Retail Meat Shop</p>
     </div>
-    <button type="button" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+    <button type="button" onclick="showCart()">Cart (<span id="count">0</span>)</button>
   </div>
 
-  <div id="errBox"></div>
-  <div id="menuGrid" class="grid"></div>
+  <div id="err"></div>
+  <div id="menu" class="menu"></div>
 
-  <div id="cartBox" class="box hidden" style="margin-bottom:16px">
-    <div style="font-weight:800;font-size:18px;margin-bottom:8px">Cart &amp; Order</div>
-    <div id="cartItems"></div>
-    <input id="custName" type="text" placeholder="Name *">
-    <input id="custPhone" type="tel" maxlength="10" placeholder="Mobile (10 digits) *">
-    <input id="custAddress" type="text" placeholder="Address / Area *">
-    <input id="custNote" type="text" placeholder="Cutting Note (optional)">
-    <div style="display:flex;justify-content:space-between;font-weight:800;margin:12px 0">
+  <div id="cartPanel" class="panel hide" style="margin-bottom:14px">
+    <div style="font-weight:800;font-size:18px;margin-bottom:6px">Cart &amp; Order</div>
+    <div id="cartList"></div>
+    <input id="name" type="text" placeholder="Customer Name *">
+    <input id="phone" type="tel" maxlength="10" placeholder="Mobile (10 digits) *">
+    <input id="addr" type="text" placeholder="Address / Area *">
+    <input id="note" type="text" placeholder="Cutting Note (optional)">
+    <div class="sum">
       <span>Total</span>
-      <span id="totalAmt">Rs 0</span>
+      <span id="total">Rs 0</span>
     </div>
-    <button id="orderBtn" type="button" class="btn-green" onclick="sendWhatsAppOrder()">Sheet + WhatsApp Order</button>
-    <div id="statusMsg" style="font-size:12px;color:#4b5563;margin-top:8px"></div>
+    <button id="submitBtn" type="button" class="order-btn" onclick="submitOrder()">Sheet + WhatsApp Order</button>
+    <div id="msg" class="muted" style="margin-top:8px"></div>
+    <a id="waLink" class="wa hide" target="_blank" rel="noopener">Open WhatsApp Manually</a>
   </div>
 
-  <div class="box">
+  <div class="panel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <strong style="font-size:14px">Live Orders</strong>
-      <button type="button" onclick="loadOrdersInApp()" style="background:#fee2e2;color:#b91c1c;border:0;padding:6px 12px;border-radius:8px;font-weight:700;cursor:pointer">Refresh</button>
+      <button type="button" onclick="fetchOrders()" style="background:#fee2e2;color:#991b1b;border:0;padding:7px 12px;border-radius:8px;font-weight:700;cursor:pointer">Refresh</button>
     </div>
-    <pre id="orders-list">Tap Refresh.</pre>
+    <pre id="orders">Tap Refresh to load orders.</pre>
   </div>
 
   <script>
-    window.onerror = function (msg, src, line) {
-      var eb = document.getElementById("errBox");
-      if (eb) {
-        eb.style.display = "block";
-        eb.textContent = "Error: " + msg + " (line " + line + ")";
-      }
+    window.onerror = function (m, s, l) {
+      var e = document.getElementById("err");
+      if (e) { e.style.display = "block"; e.textContent = "Error: " + m + " (line " + l + ")"; }
     };
 
-    var SHEET_API_URL = "https://script.google.com/macros/s/AKfycbz-l6_Brg6ggNar0MsjysS6YGpvMR20t3LZJW0563G_KF_Ug18H7IFV9p5M7YeCNic5/exec";
-    var SHOP_WA = "9904259784";
-    var MENU = [
+    var API = "https://script.google.com/macros/s/AKfycbz-l6_Brg6ggNar0MsjysS6YGpvMR20t3LZJW0563G_KF_Ug18H7IFV9p5M7YeCNic5/exec";
+    var WA = "9904259784";
+    var ITEMS = [
       { id: "curry", name: "Curry Cut", rate: 220, cut: "Medium Pieces" },
       { id: "breast", name: "Breast Boneless", rate: 340, cut: "Tikka Cubes" },
       { id: "tangdi", name: "Tangdi", rate: 290, cut: "Full Leg" },
       { id: "whole", name: "Whole Chicken", rate: 200, cut: "8 Pieces" }
     ];
-    var
+    var cart = [];
+
+    function drawMenu() {
+      document.getElementById("menu").innerHTML = ITEMS.map(function (it) {
+        return '<div class="card">' +
+          '<div><div style="font-weight:700">' + it.name + '</div><div class="muted">' + it.cut + ' | Rs ' + it.rate + '/kg</div></div>' +
+          '<button type="button" class="add-btn" onclick="addToCart(\'' + it.id + '\')">+ 1kg</button>' +
+          '</div>';
+      }).join("");
+    }
+
+    function addToCart(id) {
+      var item = ITEMS.find(function (x) { return x.id === id; });
+      if (!item) return;
+      var found = cart.find(function (x) { return x.id === id; });
+      if (found) found.qty += 1;
+      else cart.push({ id: item.id, name: item.name, rate: item.rate, cut: item.cut, qty: 1 });
+      showCart();
+    }
+
+    function updateQty(id, d) {
+      cart = cart.map(function (x) {
+        if (x.id === id) x.qty += d;
+        return x;
+      }).filter(function (x) { return x.qty > 0; });
+      drawCart();
+    }
+
+    function showCart() {
+      document.getElementById("cartPanel").className = "panel";
+      drawCart();
+    }
+
+    function drawCart() {
+      var qty = 0, amt = 0;
+      document.getElementById("cartList").innerHTML = cart.length ? cart.map(function (x) {
+        qty += x.qty;
+        amt += x.rate * x.qty;
+        return '<div class="item-row">' +
+          '<span>' + x.name + ' (' + x.qty + ' kg)</span>' +
+          '<span>' +
+          '<button type="button" class="qbtn" onclick="updateQty(\'' + x.id + '\',-1)">-</button> ' +
+          '<button type="button" class="qbtn" onclick="updateQty(\'' + x.id + '\',1)">+</button> ' +
+          '<strong style="margin-left:6px">Rs ' + (x.rate * x.qty) + '</strong>' +
+          '</span></div>';
+      }).join("") : '<div class="muted">Cart is empty. Tap + 1kg above.</div>';
+      document.getElementById("count").textContent = String(qty);
+      document.getElementById("total").textContent = "Rs " + amt;
+    }
+
+    function fetchOrders() {
+      var box = document.getElementById("orders");
+      box.textContent = "Loading...";
+      fetch(API)
+        .then(function (r) { return r.json(); })
+        .then(function (d) { box.textContent = JSON.stringify(d, null, 2); })
+        .catch(function () { box.textContent = "Could not load orders."; });
+    }
+
+    function submitOrder() {
+      var name = document.getElementById("name").value.trim();
+      var phone = document.getElementById("phone").value.trim().replace(/\D/g, "");
+      var addr = document.getElementById("addr").value.trim();
+      var note = document.getElementById("note").value.trim();
+      if (!cart.length || !name || phone.length < 10 || !addr) {
+        alert("Please add an item and fill Name, 10-digit Mobile, and Address.");
+        return;
+      }
+
+      var kg = 0, total = 0, names = [], cuts = [];
+      cart.forEach(function (x) {
+        kg += x.qty;
+        total += x.rate * x.qty;
+        names.push(x.name + " x" + x.qty);
+        cuts.push(x.cut);
+      });
+
+      var orderId = "ORD-" + Date.now();
+      var payload = {
+        orderId: orderId, customerName: name, phone: phone,
+        item: names.join(", "), items: names.join(", "), cutting: cuts.join(", "),
+        weight: kg + " kg", amount: total, status: "New",
+        notes: addr + (note ? " | " + note : "")
+      };
+
+      var text = "*Alka Chicken Halal*\nOrder: " + orderId +
+        "\nName: " + name + " (" + phone + ")" +
+        "\nItems: " + names.join(", ") +
+        "\nAddress: " + addr +
+        (note ? "\nNote: " + note : "") +
+        "\nTotal: Rs " + total;
+      var waUrl = "https://wa.me/91" + WA + "?text=" + encodeURIComponent(text);
+
+      var btn = document.getElementById("submitBtn");
+      var msg = document.getElementById("msg");
+      var link = document.getElementById("waLink");
+      btn.disabled = true;
+      msg.textContent = "Saving order to sheet...";
+
+      fetch(API, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).then(function () {
+        msg.textContent = "Saved to sheet. Opening WhatsApp...";
+      }).catch(function () {
+        msg.textContent = "Sheet request had an issue, opening WhatsApp...";
+      }).finally(function () {
+        btn.disabled = false;
+        link.href = waUrl;
+        link.className = "wa";
+        window.open(waUrl, "_blank");
+      });
+    }
+
+    drawMenu();
+    drawCart();
+  </script>
+</body>
+</html>
