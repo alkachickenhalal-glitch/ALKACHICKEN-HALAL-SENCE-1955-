@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alka Chicken Halal Since (1955) - Taja Cutting Shop</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        crimson: {
+                            DEFAULT: '#B91C1C',
+                            dark: '#881337',
+                            light: '#FEE2E2',
+                        },
+                        saffron: {
+                            DEFAULT: '#EA580C',
+                            light: '#FFEDD5',
+                        },
+                        cream: '#FFFBF5',
+                        charcoal: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased pb-24">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-gradient-to-r from-crimson-dark via-crimson to-saffron text-white shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 py-3.5">
+            <div class="flex items-center justify-between gap-3">
+                <!-- Brand Info -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-2xl shadow-inner shrink-0">
+                        🍗
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight leading-none">Alka Chicken Halal Since (1955)</h1>
+                        <p class="text-xs sm:text-sm text-orange-100 mt-1 font-medium">Taja Cutting &amp; Retail Meat Shop</p>
+                    </div>
+                </div>
+
+                <!-- Cart Button -->
+                <button onclick="openCart()" class="relative bg-white/15 hover:bg-white/25 active:scale-95 transition-all border border-white/25 rounded-2xl p-2.5 sm:px-4 sm:py-2.5 flex items-center gap-2 shrink-0 cursor-pointer" aria-label="Cart kholo">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="hidden sm:inline font-semibold text-sm">Cart</span>
+                    <span id="headerCartBadge" class="absolute -top-1.5 -right-1.5 bg-amber-300 text-crimson-dark text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center shadow-md hidden">0</span>
+                </button>
+            </div>
+
+            <!-- Shop Meta Badges -->
+            <div class="flex flex-wrap items-center gap-2 mt-3 text-xs">
+                <span class="inline-flex items-center gap-1 bg-green-600 text-white px-2.5 py-1 rounded-full font-bold shadow-sm">
+                    100% Taja &amp; Swachh
+                </span>
+                <span class="inline-flex items-center gap-1 bg-black/20 text-white px-2.5 py-1 rounded-full font-medium">
+                    ⚖️ 500 g / 1 kg / 2 kg Cutting
+                </span>
+                <span class="inline-flex items-center gap-1 bg-black/20 text-white px-2.5 py-1 rounded-full font-medium">
+                    🚚 ₹500+ par Free Delivery
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SEARCH & QUICK INFO ==================== -->
+    <section class="max-w-4xl mx-auto px-4 pt-4">
+        <!-- Owner WhatsApp Setup Banner (Optional / Easy Config) -->
+        <div class="mb-4 bg-white border border-orange-200 rounded-2xl p-3 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-charcoal font-medium">
+                <span class="text-lg">📱</span>
+                <span><strong>Shop WhatsApp No:</strong> Order aa number par jashe</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-gray-500">+91</span>
+                <input
+                    id="shopWhatsappInput"
+                    type="tel"
+                    maxlength="10"
+                    value="9904259784"
+                    onchange="updateShopNumber(this.value)"
+                    class="w-32 px-2.5 py-1.5 text-xs sm:text-sm font-bold border border-orange-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-saffron bg-cream"
+                    title="Dukan no WhatsApp number ahia nakho"
+                >
+            </div>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="mb-4 rounded-2xl bg-gradient-to-r from-orange-500 to-crimson p-4 text-white shadow-md flex items-center justify-between gap-4">
+            <div>
+                <span class="inline-block bg-amber-300 text-crimson-dark text-[11px] font-extrabold px-2 py-0.5 rounded-full mb-1">FRESH CUTTING</span>
+                <h2 class="text-base sm:text-lg font-bold leading-snug">Tamari pasand mujab cutting ane safai!</h2>
+                <p class="text-xs text-orange-100 mt-0.5">Order sidho WhatsApp par moklo — koi extra charge nahi.</p>
+            </div>
+            <div class="text-4xl sm:text-5xl shrink-0">🔪</div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative mb-4">
+            <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-400 pointer-events-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                </svg>
+            </span>
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Breast Boneless, Breast & Leg, Tangdi, Whole, Wings, Curry Cut..."
+                class="w-full pl-11 pr-10 py-2.5 bg-white border border-orange-200 rounded-2xl text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-saffron shadow-sm transition"
+                oninput="handleSearch(this.value)"
+            >
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-3 flex items-center text-gray-400 hover:text-crimson cursor-pointer">
+                ✕
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS GRID ==================== -->
+    <main class="max-w-4xl mx-auto px-4 pb-8">
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-extrabold text-charcoal">Aaj na Taja Chicken Rates</h3>
+            <span id="menuCount" class="text-xs font-bold text-gray-600 bg-orange-100 px-2.5 py-1 rounded-full">6 items</span>
+        </div>
+
+        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-12">
+            <div class="text-5xl mb-3">🍗</div>
+            <p class="text-lg font-bold text-charcoal">Koi item malyu nahi</p>
+            <p class="text-sm text-gray-500 mt-1">Biju naam lakhi ne try karo.</p>
+            <button onclick="clearSearch()" class="mt-4 px-5 py-2 bg-crimson text-white rounded-xl font-semibold text-sm cursor-pointer">Badhi items juvo</button>
+        </div>
+    </main>
+
+    <!-- ==================== FLOATING BOTTOM CART BAR ==================== -->
+    <div id="bottomCartBar" class="fixed bottom-3 left-3 right-3 z-30 max-w-4xl mx-auto hidden animate-slide-up">
+        <button onclick="openCart()" class="w-full bg-gradient-to-r from-crimson-dark to-crimson text-white rounded-2xl shadow-2xl p-3.5 px-4 flex items-center justify-between hover:brightness-110 active:scale-[0.99] transition cursor-pointer">
+            <div class="flex items-center gap-3 text-left">
+                <div class="bg-white/20 w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-base" id="barItemCount">0</div>
+                <div>
+                    <div class="text-xs text-orange-100 font-medium">Total Vajan &amp; Rakam</div>
+                    <div class="text-base sm:text-lg font-extrabold leading-tight" id="barSubtotal">₹0</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 font-bold text-sm sm:text-base bg-white text-crimson px-3.5 py-2 rounded-xl shadow">
+                <span>Cart &amp; Order</span>
+                <span>→</span>
+            </div>
+        </button>
+    </div>
+
+    <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+    <div id="cartOverlay" class="fixed inset-0 z-40 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-xs" onclick="closeCart()"></div>
+        
+        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-up md:animate-none">
+            <!-- Cart Header -->
+            <div class="p-4 border-b border-gray-100 flex items-center justify-between bg-cream">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🛒</span>
+                    <h2 class="text-lg font-extrabold text-charcoal">Tamaro Cart</h2>
+                    <span id="drawerItemCount" class="text-xs font-bold bg-crimson-light text-crimson px-2 py-0.5 rounded-full">0 item</span>
+                </div>
+                <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 font-bold text-lg transition cursor-pointer">✕</button>
+            </div>
+
+            <!-- Scrollable Cart & Options Area -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4">
+                <!-- Items List -->
+                <div id="cartItemsContainer" class="space-y-3">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Fulfillment & Checkout Options (Shown when cart has items) -->
+                <div id="cartOptionsSection" class="space-y-4 pt-3 border-t border-gray-100 hidden">
+                    <!-- Delivery / Pickup Toggle -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wide text-gray-500 mb-2">Order kevi rite joiye?</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setFulfillment('delivery')" id="btnDelivery" class="p-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer">
+                                🚚 Home Delivery
+                            </button>
+                            <button type="button" onclick="setFulfillment('pickup')" id="btnPickup" class="p-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer">
+                                🏪 Dukan thi Pickup
+                            </button>
+                        </div>
+                        <p id="freeDeliveryHint" class="text-xs font-semibold text-saffron mt-1.5 text-center"></p>
+                    </div>
+
+                    <!-- Time Slot Selector -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wide text-gray-500 mb-2">Time Slot (Batch)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setTimeSlot('Savar no batch (8 AM - 12 PM)')" id="slotMorning" class="p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer">
+                                🌅 Savar no batch<br><span class="font-medium text-[11px]">8 AM - 12 PM</span>
+                            </button>
+                            <button type="button" onclick="setTimeSlot('Sanj no batch (4 PM - 8 PM)')" id="slotEvening" class="p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer">
+                                🌇 Sanj no batch<br><span class="font-medium text-[11px]">4 PM - 8 PM</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Customer Details Form -->
+                    <div class="space-y-2.5">
+                        <label class="block text-xs font-extrabold uppercase tracking-wide text-gray-500">Tamari Vigat</label>
+                        <input id="custName" type="text" placeholder="Tamaru Naam *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-saffron">
+                        <input id="custPhone" type="tel" maxlength="10" placeholder="Mobile Number (10 aankda) *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-saffron">
+                        <textarea id="custAddress" rows="2" placeholder="Delivery Address / Area *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-saffron resize-none"></textarea>
+                        <input id="custNote" type="text" placeholder="Special Cutting Note (e.g. Charbi kadhi nakhjo)" class="w-full px-3.5 py-2.5 border border-orange-200 bg-cream rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-saffron">
+                    </div>
+
+                    <!-- Payment Option -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wide text-gray-500 mb-2">Payment Option</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="setPayment('Cash on Delivery / Pickup')" id="payCash" class="p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer">
+                                💵 Cash on Delivery<br><span class="font-medium text-[11px]">/ Pickup</span>
+                            </button>
+                            <button type="button" onclick="setPayment('UPI QR Scan')" id="payUpi" class="p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer">
+                                📱 UPI QR Scan<br><span class="font-medium text-[11px]">₹0 Gateway Fee</span>
+                            </button>
+                        </div>
+
+                        <!-- UPI QR Box (Visible only when UPI is selected) -->
+                        <div id="upiQrBox" class="hidden mt-3 p-3.5 bg-green-50 border border-green-200 rounded-2xl text-center space-y-2 animate-fade-in">
+                            <p class="text-xs font-bold text-green-800">₹0 Extra Fee — Sidhu UPI thi Pay Karo</p>
+                            <div class="w-36 h-36 mx-auto bg-white rounded-xl p-2 border border-green-200 shadow-sm flex items-center justify-center">
+                                <!-- Inline SVG placeholder QR code -->
+                                <svg viewBox="0 0 100 100" class="w-full h-full text-charcoal" fill="currentColor">
+                                    <rect x="5" y="5" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                                    <rect x="13" y="13" width="12" height="12"/>
+                                    <rect x="67" y="5" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                                    <rect x="75" y="13" width="12" height="12"/>
+                                    <rect x="5" y="67" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+                                    <rect x="13" y="75" width="12" height="12"/>
+                                    <rect x="42" y="10" width="8" height="8"/>
+                                    <rect x="52" y="20" width="8" height="8"/>
+                                    <rect x="42" y="38" width="16" height="16"/>
+                                    <rect x="66" y="42" width="10" height="10"/>
+                                    <rect x="82" y="50" width="10" height="10"/>
+                                    <rect x="44" y="66" width="10" height="10"/>
+                                    <rect x="60" y="74" width="14" height="14"/>
+                                    <rect x="80" y="80" width="12" height="12"/>
+                                    <rect x="10" y="44" width="14" height="10"/>
+                                    <rect x="26" y="52" width="10" height="8"/>
+                                </svg>
+                            </div>
+                            <div class="flex items-center justify-center gap-2">
+                                <code id="upiIdText" class="text-xs font-extrabold bg-white px-2.5 py-1 rounded-lg border border-green-200 text-charcoal">alkachicken@upi</code>
+                                <button type="button" onclick="copyUpiId()" class="text-xs font-bold bg-green-600 text-white px-2.5 py-1 rounded-lg hover:bg-green-700 cursor-pointer">Copy</button>
+                            </div>
+                            <p id="copyMsg" class="text-[11px] font-bold text-green-700 hidden">UPI ID copy thai gayo! ✓</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bill Summary & WhatsApp Order Button -->
+            <div id="cartFooter" class="p-4 border-t border-gray-100 bg-gray-50 space-y-3">
+                <div class="space-y-1 text-sm">
+                    <div class="flex justify-between text-gray-600">
+                        <span>Items Total</span>
+                        <span id="billSubtotal" class="font-semibold text-charcoal">₹0</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span id="deliveryLabel">Delivery Charge</span>
+                        <span id="billDelivery" class="font-semibold text-charcoal">₹30</span>
+                    </div>
+                    <div class="border-t border-dashed border-gray-300 pt-2 flex justify-between text-base font-extrabold text-charcoal">
+                        <span>Kul Rakam</span>
+                        <span id="billTotal" class="text-crimson">₹0</span>
+                    </div>
+                </div>
+                <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 bg-gradient-to-r from-green-600 to-green-700 text-white font-extrabold text-base rounded-2xl shadow-lg hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>WhatsApp par Order Moklo</span>
+                    <span>💬</span>
+                </button>
+                <p id="formErrorMsg" class="text-xs font-bold text-crimson text-center hidden"></p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== TOAST MESSAGE ==================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-xl hidden animate-fade-in">
+        Cart ma umerai gayu! ✓
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Weight options in kg
+        const WEIGHT_OPTIONS = [
+            { label: "500 gm", kg: 0.5 },
+            { label: "1 kg", kg: 1 },
+            { label: "2 kg", kg: 2 }
+        ];
+
+        // Fresh chicken cutting menu items (Romanized Gujarati)
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Breast Boneless",
+                pricePerKg: 450,
+                emoji: "🥩",
+                bgGradient: "from-amber-100 to-yellow-100",
+                cuts: ["Boneless Cubes", "Strips", "Clean Whole"],
+                desc: "Haddiya vagar nu 100% swachh breast boneless — tikka, roll ane diet mate best."
+            },
+            {
+                id: 2,
+                name: "Breast & Leg",
+                pricePerKg: 350,
+                emoji: "🍗",
+                bgGradient: "from-orange-100 to-amber-100",
+                cuts: ["Curry Cut / Medium Pieces", "Small Pieces", "Skinless / With Skin"],
+                desc: "Taju breast ane leg nu combination, tamari pasand mujab cutting sathe."
+            },
+            {
+                id: 3,
+                name: "Chicken Tangdi",
+                pricePerKg: 450,
+                emoji: "🍖",
+                bgGradient: "from-orange-200 to-red-100",
+                cuts: ["With cuts (Cheera sathe)", "Clean Whole", "Skinless / With Skin"],
+                desc: "Tandoori, fry ane gravy mate mota ane juicy chicken tangdi (drumstick) pieces."
+            },
+            {
+                id: 4,
+                name: "Chicken Whole",
+                pricePerKg: 300,
+                emoji: "🐔",
+                bgGradient: "from-orange-100 to-red-100",
+                cuts: ["Clean Whole", "Skinless / With Skin", "Curry Cut / Medium Pieces"],
+                desc: "Taju aakhu chicken, tamari pasand mujab safai ane skinless cutting sathe."
+            },
+            {
+                id: 5,
+                name: "Chicken Wings",
+                pricePerKg: 300,
+                emoji: "🔥",
+                bgGradient: "from-red-100 to-orange-100",
+                cuts: ["Small Pieces", "Clean Whole", "Skinless / With Skin"],
+                desc: "Crispy fry, lollipop ane tandoori mate fresh chicken wings."
+            },
+            {
+                id: 6,
+                name: "Curry Cut",
+                pricePerKg: 350,
+                emoji: "🍲",
+                bgGradient: "from-red-100 to-amber-100",
+                cuts: ["Curry Cut / Medium Pieces", "Small Pieces", "Skinless / With Skin"],
+                desc: "Shak ane curry mate barabar kapelela swadisht ane fresh pieces."
+            }
+        ];
+
+        // State
+        let shopWhatsapp = "9904259784";
+        let searchQuery = "";
+        let cardSelections = {}; // { productId: { kg: 0.5, cut: "..." } }
+        let cart = []; // [{ key, id, name, weightLabel, kg, cut, unitPrice, qty }]
+        let fulfillment = "delivery"; // "delivery" | "pickup"
+        let timeSlot = "Savar no batch (8 AM - 12 PM)";
+        let paymentMode = "Cash on Delivery / Pickup";
+
+        // Initialize default selections
+        PRODUCTS.forEach(p => {
+            cardSelections[p.id] = { kg: 1, cut: p.cuts[0] };
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderProducts();
+            updateOptionButtons();
+            updateCartUI();
+        });
+
+        function updateShopNumber(val) {
+            const cleaned = val.replace(/\D/g, "");
+            if (cleaned.length === 10) {
+                shopWhatsapp = cleaned;
+                showToast("WhatsApp number update thai gayo!");
+            }
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim().toLowerCase();
+            document.getElementById("clearSearchBtn").classList.toggle("hidden", !searchQuery);
+            renderProducts();
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            searchQuery = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            renderProducts();
+        }
+
+        function selectCardWeight(productId, kg) {
+            cardSelections[productId].kg = kg;
+            renderProducts();
+        }
+
+        function selectCardCut(productId, cut) {
+            cardSelections[productId].cut = cut;
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("menuGrid");
+            const emptyState = document.getElementById("emptyState");
+            const countBadge = document.getElementById("menuCount");
+
+            const filtered = PRODUCTS.filter(p =>
+                !searchQuery ||
+                p.name.toLowerCase().includes(searchQuery) ||
+                p.desc.toLowerCase().includes(searchQuery) ||
+                p.cuts.some(c => c.toLowerCase().includes(searchQuery))
+            );
+
+            countBadge.textContent = `${filtered.length} items`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(p => {
+                const sel = cardSelections[p.id];
+                const calcPrice = Math.round(p.pricePerKg * sel.kg);
+
+                return `
+                    <article class="bg-white rounded-2xl p-4 shadow-sm border border-orange-100 hover:shadow-md hover:border-orange-200 transition flex flex-col justify-between gap-3">
+                        <!-- Top Info -->
+                        <div class="flex gap-3.5 items-start">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${p.bgGradient} flex items-center justify-center text-3xl shrink-0 border border-orange-100">
+                                ${p.emoji}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="font-extrabold text-charcoal text-sm sm:text-base leading-snug">${p.name}</h4>
+                                <p class="text-xs text-saffron font-bold mt-0.5">500 gm: ₹${Math.round(p.pricePerKg * 0.5)} &nbsp;|&nbsp; 1 kg: ₹${p.pricePerKg}</p>
+                                <p class="text-xs text-gray-500 mt-1 leading-relaxed">${p.desc}</p>
+                            </div>
+                        </div>
+
+                        <!-- Weight Selector -->
+                        <div>
+                            <div class="text-[11px] font-bold text-gray-500 uppercase mb-1.5">Vajan pasand karo:</div>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                ${WEIGHT_OPTIONS.map(w => {
+                                    const active = sel.kg === w.kg;
+                                    return `
+                                        <button
+                                            type="button"
+                                            onclick="selectCardWeight(${p.id}, ${w.kg})"
+                                            class="py-1.5 px-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                                                active
+                                                    ? 'bg-crimson text-white border-crimson shadow-sm'
+                                                    : 'bg-cream text-charcoal border-orange-200 hover:border-saffron'
+                                            }"
+                                        >
+                                            ${w.label}
+                                        </button>
+                                    `;
+                                }).join("")}
+                            </div>
+                        </div>
+
+                        <!-- Cutting Preference Pills -->
+                        <div>
+                            <div class="text-[11px] font-bold text-gray-500 uppercase mb-1.5">Cutting prakar:</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${p.cuts.map(c => {
+                                    const active = sel.cut === c;
+                                    return `
+                                        <button
+                                            type="button"
+                                            onclick="selectCardCut(${p.id}, '${c}')"
+                                            class="px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                                                active
+                                                    ? 'bg-saffron-light text-saffron border-saffron font-bold'
+                                                    : 'bg-white text-gray-600 border-gray-200 hover:border-orange-300'
+                                            }"
+                                        >
+                                            ${active ? '✓ ' : ''}${c}
+                                        </button>
+                                    `;
+                                }).join("")}
+                            </div>
+                        </div>
+
+                        <!-- Calculated Price & Add Button -->
+                        <div class="flex items-center justify-between pt-2.5 border-t border-gray-100">
+                            <div>
+                                <div class="text-[11px] text-gray-500 font-medium">${sel.kg === 0.5 ? '500 gm' : sel.kg + ' kg'} bhav</div>
+                                <div class="text-lg font-extrabold text-charcoal">₹${calcPrice}</div>
+                            </div>
+                            <button
+                                type="button"
+                                onclick="addToCart(${p.id})"
+                                class="px-4 py-2.5 bg-gradient-to-r from-crimson to-saffron text-white rounded-xl font-extrabold text-xs sm:text-sm shadow-sm hover:brightness-105 active:scale-95 transition cursor-pointer"
+                            >
+                                + Cart ma umero
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function addToCart(productId) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            const sel = cardSelections[productId];
+            const weightLabel = sel.kg === 0.5 ? "500 gm" : `${sel.kg} kg`;
+            const unitPrice = Math.round(p.pricePerKg * sel.kg);
+            const key = `${productId}_${weightLabel}_${sel.cut}`;
+
+            const existing = cart.find(item => item.key === key);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key,
+                    id: p.id,
+                    name: p.name,
+                    emoji: p.emoji,
+                    weightLabel,
+                    kg: sel.kg,
+                    cut: sel.cut,
+                    unitPrice,
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            showToast(`${p.name} (${weightLabel}) cart ma umerai gayu!`);
+        }
+
+        function updateCartQty(key, delta) {
+            const idx = cart.findIndex(item => item.key === key);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function setFulfillment(mode) {
+            fulfillment = mode;
+            const addrEl = document.getElementById("custAddress");
+            addrEl.placeholder = mode === "delivery" ? "Delivery Address / Area *" : "Pickup mate address jaruri nathi (optional)";
+            updateOptionButtons();
+            updateCartUI();
+        }
+
+        function setTimeSlot(slot) {
+            timeSlot = slot;
+            updateOptionButtons();
+        }
+
+        function setPayment(mode) {
+            paymentMode = mode;
+            document.getElementById("upiQrBox").classList.toggle("hidden", mode !== "UPI QR Scan");
+            updateOptionButtons();
+        }
+
+        function updateOptionButtons() {
+            const activeCls = "border-crimson bg-crimson-light/40 text-crimson";
+            const inactiveCls = "border-gray-200 bg-white text-gray-600";
+
+            document.getElementById("btnDelivery").className = `p-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer ${fulfillment === 'delivery' ? activeCls : inactiveCls}`;
+            document.getElementById("btnPickup").className = `p-2.5 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer ${fulfillment === 'pickup' ? activeCls : inactiveCls}`;
+
+            document.getElementById("slotMorning").className = `p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${timeSlot.startsWith('Savar') ? activeCls : inactiveCls}`;
+            document.getElementById("slotEvening").className = `p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${timeSlot.startsWith('Sanj') ? activeCls : inactiveCls}`;
+
+            document.getElementById("payCash").className = `p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${paymentMode.startsWith('Cash') ? activeCls : inactiveCls}`;
+            document.getElementById("payUpi").className = `p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${paymentMode === 'UPI QR Scan' ? activeCls : inactiveCls}`;
+        }
+
+        function getTotals() {
+            const count = cart.reduce((sum, i) => sum + i.qty, 0);
+            const subtotal = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
+            const totalKg = cart.reduce((sum, i) => sum + (i.kg * i.qty), 0);
+            const deliveryFee = (subtotal === 0 || fulfillment === "pickup" || subtotal >= 500) ? 0 : 30;
+            const grandTotal = subtotal + deliveryFee;
+            return { count, subtotal, totalKg, deliveryFee, grandTotal };
+        }
+
+        function updateCartUI() {
+            const { count, subtotal, totalKg, deliveryFee, grandTotal } = getTotals();
+
+            // Header badge
+            const badge = document.getElementById("headerCartBadge");
+            badge.textContent = count;
+            badge.classList.toggle("hidden", count === 0);
+
+            // Bottom floating bar
+            const bar = document.getElementById("bottomCartBar");
+            if (count > 0) {
+                document.getElementById("barItemCount").textContent = count;
+                document.getElementById("barSubtotal").textContent = `${totalKg} kg • ₹${subtotal}`;
+                bar.classList.remove("hidden");
+            } else {
+                bar.classList.add("hidden");
+            }
+
+            // Drawer content
+            document.getElementById("drawerItemCount").textContent = `${count} item`;
+            const container = document.getElementById("cartItemsContainer");
+            const optionsSec = document.getElementById("cartOptionsSection");
+            const footer = document.getElementById("cartFooter");
+
+            if (count === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10">
+                        <div class="text-5xl mb-3">🛒</div>
+                        <p class="font-bold text-charcoal">Tamaro cart khali che</p>
+                        <p class="text-xs text-gray-500 mt-1">Vajan ane cutting pasand karine items umero.</p>
+                        <button onclick="closeCart()" class="mt-4 px-5 py-2 bg-crimson text-white rounded-xl text-sm font-bold cursor-pointer">Menu Juvo</button>
+                    </div>
+                `;
+                optionsSec.classList.add("hidden");
+                footer.classList.add("hidden");
+                return;
+            }
+
+            optionsSec.classList.remove("hidden");
+            footer.classList.remove("hidden");
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-2.5 bg-cream p-3 rounded-2xl border border-orange-100">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-2xl shrink-0">${item.emoji}</span>
+                        <div class="min-w-0">
+                            <h5 class="font-bold text-xs sm:text-sm text-charcoal truncate">${item.name}</h5>
+                            <p class="text-[11px] font-semibold text-saffron">${item.weightLabel} • ${item.cut}</p>
+                            <p class="text-xs text-gray-500">₹${item.unitPrice} × ${item.qty} = <strong class="text-charcoal">₹${item.unitPrice * item.qty}</strong></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center bg-white border border-crimson/30 text-crimson rounded-xl overflow-hidden shrink-0">
+                        <button onclick="updateCartQty('${item.key}', -1)" class="w-7 h-7 flex items-center justify-center font-bold hover:bg-crimson-light cursor-pointer">−</button>
+                        <span class="w-6 text-center font-extrabold text-xs">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.key}', 1)" class="w-7 h-7 flex items-center justify-center font-bold hover:bg-crimson-light cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join("");
+
+            // Delivery hint
+            const hint = document.getElementById("freeDeliveryHint");
+            if (fulfillment === "pickup") {
+                hint.textContent = "Dukan thi pickup — ₹0 delivery charge!";
+                hint.className = "text-xs font-bold text-green-700 mt-1.5 text-center";
+            } else if (subtotal >= 500) {
+                hint.textContent = "🎉 Tamane FREE Home Delivery mali rahi che!";
+                hint.className = "text-xs font-bold text-green-700 mt-1.5 text-center";
+            } else {
+                hint.textContent = `🚚 Free delivery mate ₹${500 - subtotal} nu vadhu order umero`;
+                hint.className = "text-xs font-semibold text-saffron mt-1.5 text-center";
+            }
+
+            // Bill summary
+            document.getElementById("billSubtotal").textContent = `₹${subtotal}`;
+            document.getElementById("deliveryLabel").textContent = fulfillment === "pickup" ? "Pickup Charge" : "Delivery Charge";
+            document.getElementById("billDelivery").innerHTML = deliveryFee === 0 ? `<span class="text-green-600 font-bold">FREE</span>` : `₹${deliveryFee}`;
+            document.getElementById("billTotal").textContent = `₹${grandTotal}`;
+        }
+
+        function copyUpiId() {
+            const text = document.getElementById("upiIdText").textContent;
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            const msg = document.getElementById("copyMsg");
+            msg.classList.remove("hidden");
+            setTimeout(() => msg.classList.add("hidden"), 2500);
+        }
+
+        function sendWhatsAppOrder() {
+            const errEl = document.getElementById("formErrorMsg");
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+            const note = document.getElementById("custNote").value.trim();
+
+            if (!name || phone.length < 10) {
+                errEl.textContent = "Krupaya tamaru Naam ane 10 aankda no Mobile Number nakho.";
+                errEl.classList.remove("hidden");
+                return;
+            }
+            if (fulfillment === "delivery" && !address) {
+                errEl.textContent = "Home delivery mate krupaya tamaro Address / Area lakho.";
+                errEl.classList.remove("hidden");
+                return;
+            }
+            errEl.classList.add("hidden");
+
+            const { subtotal, deliveryFee, grandTotal } = getTotals();
+
+            const itemLines = cart.map((item, idx) =>
+                `${idx + 1}. *${item.name}* — ${item.weightLabel} (${item.cut}) x ${item.qty} = ₹${item.unitPrice * item.qty}`
+            ).join("\n");
+
+            const message = [
+                `🍗 *Nava Order - Alka Chicken Halal Since (1955)*`,
+                `--------------------------------`,
+                itemLines,
+                `--------------------------------`,
+                `• Items Total: ₹${subtotal}`,
+                `• ${fulfillment === 'pickup' ? 'Pickup' : 'Delivery Charge'}: ${deliveryFee === 0 ? 'FREE' : '₹' + deliveryFee}`,
+                `• *Kul Rakam: ₹${grandTotal}*`,
+                ``,
+                `• *Mode:* ${fulfillment === 'pickup' ? 'Dukan thi Pickup' : 'Home Delivery'}`,
+                `• *Time Slot:* ${timeSlot}`,
+                `• *Payment:* ${paymentMode}`,
+                ``,
+                `👤 *Customer Vigat:*`,
+                `Naam: ${name}`,
+                `Mobile: ${phone}`,
+                address ? `Address: ${address}` : null,
+                note ? `Cutting Note: ${note}` : null
+            ].filter(line => line !== null).join("\n");
+
+            const waUrl = `https://wa.me/91${shopWhatsapp}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, "_blank");
+        }
+
+        function openCart() {
+            document.getElementById("cartOverlay").classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeCart() {
+            document.getElementById("cartOverlay").classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.remove("hidden");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
+        }
+    </script>
+</body>
+</html>
